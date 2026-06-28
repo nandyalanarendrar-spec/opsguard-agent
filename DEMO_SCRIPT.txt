@@ -1,0 +1,50 @@
+=============================================================================
+🎤 OpsGuard Agent — 2-3 Minute Spoken Video Narration Script
+=============================================================================
+
+This script is structured into 3 parts to guide you through recording a video demonstration of the OpsGuard Agent.
+
+---
+
+🎬 PART 1: INTRODUCTION (0:00 - 0:45)
+-----------------------------------------------------------------------------
+[Action on Screen]: Show the OpsGuard GitHub repository README.md, then switch to the ADK Playground UI on http://localhost:18081.
+
+[Speak]:
+"Hi everyone! Today, I’m excited to show you OpsGuard, an intelligent, multi-agent operations assistant designed to automate incident triage and recovery safely. 
+
+OpsGuard is built using the Google Agent Development Kit and the Model Context Protocol. In real-world environments, operations teams are often overwhelmed by raw server alerts. OpsGuard addresses this by analyzing service logs, diagnosing the root cause, and generating remediations. 
+
+But it doesn't just execute code blindly. OpsGuard enforces strict security checks, scrubs sensitive PII, and introduces a mandatory human-in-the-loop approval gate for any actions affecting production systems. Let's see it in action!"
+
+
+🎬 PART 2: LIVE WALKTHROUGH (0:45 - 2:15)
+-----------------------------------------------------------------------------
+[Action on Screen]: Click "New Session" in the ADK Playground UI. Type the following query into the input box:
+"The nginx service on production is down and users cannot connect. Analyze the logs, suggest a fix, and run the remediation."
+Click Send.
+
+[Speak]:
+"Let's simulate a critical incident. I'll ask OpsGuard to investigate why the Nginx service on production is down. 
+
+When I send this request, the first thing that happens is our Security Checkpoint. It reviews the input, sanitizes any IP addresses or API keys, and checks for prompt injections or disallowed admin commands. As you can see on the screen, the input is validated as secure.
+
+Next, the orchestrator delegates the diagnostic process. The Analyzer Agent queries our local MCP server to retrieve the live Nginx log files and status. We can see it identified that the Nginx service is dead and returned a connection refused error.
+
+Following that, the Remediation Agent determines the fix, which is a service restart. However, because this command targets our production environment, OpsGuard's human approval gate immediately triggers. It pauses the workflow and prompts me for confirmation. Let's approve it by typing 'yes'."
+
+[Action on Screen]: Type "yes" in the warning prompt input box (Event #20) and click Send.
+
+[Speak]:
+"Once I approve the action, the Execute Remediation node runs the safe restart command. As we see in the logs, the service state updates successfully and recovery completes. Finally, OpsGuard renders a gorgeous Security and Diagnostics report showing the affected service, incident summary, severity, and the complete execution trace. Everything resolved safely and in under a minute!"
+
+
+🎬 PART 3: CONCLUSION (2:15 - 2:45)
+-----------------------------------------------------------------------------
+[Action on Screen]: Switch back to the architecture diagram in the README.md.
+
+[Speak]:
+"And that's OpsGuard! By integrating ADK workflows with localized MCP system visibility and automated security validation, we have created an agent that dramatically lowers MTTR while keeping production systems fully secure. 
+
+It keeps human operators in control where it matters most, preventing rogue actions while automating the boring parts of triage. Thank you for watching!"
+=============================================================================
